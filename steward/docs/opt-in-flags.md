@@ -101,6 +101,18 @@ World-side switches change the simulated detections, rendering or physics. Recor
 | `STEWARD_TABLE_MEMORY_FIX` | esim | Adds a median of recent table footprints to navigation obstacles where the current boxes leave a previously observed corner uncovered. | cobot-drive-screws/phase1-sam | |
 | `STEWARD_UNGRASPABLE_GHOST_FIX` | esim, estimator, runtime | A track every pick of which missed (two or more) is dropped once fresh views do not show it. | chores/phase1, cobot-drive-screws/phase1 | |
 
+## Steward DS
+
+DS is off by default. `steward up`, closed evaluation and CI do not start or query DS.
+
+| Setting | What it changes | Used by |
+|---|---|---|
+| `steward ds` | Starts the local DS HTTP service on `127.0.0.1:7430` unless `--host` / `--port` override it. | operator setting |
+| `STEWARD_DS_URL` (URL) | Lets optional `ds-sync` talk to a running DS process. Unset keeps robots disconnected. | collaboration trial |
+| `STEWARD_DS_COLLAB` (`1`) | With `STEWARD_DS_URL`, allows a world collaboration trial to read approved shared maps. Closed evaluation leaves this unset. | collaboration trial |
+
+The first-phase interface is [ds-api-v1.md](ds-api-v1.md).
+
 ## SAM segmenter client settings
 
 These settings control the robot-side SAM client for `phase1-sam` runs.

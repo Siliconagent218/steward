@@ -16,6 +16,7 @@
     steward chores                   sort tableware, stack it on the sideboard, swap drawer contents; repeat
     steward cobot                    Cobot Magic twin + console; Ego Harness drives by default
     steward services                 list the remote perception services and check that each is reachable
+    steward ds                       run the optional local DS service; off unless started
 """
 
 from __future__ import annotations
@@ -1364,6 +1365,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="perception services file")
     p.add_argument("--no-check", action="store_true", help="only list the services, without contacting them")
     p.set_defaults(fn=cmd_services)
+    from steward.ds.cli import add_ds_parser
+    add_ds_parser(sub)
     values = sys.argv[1:] if argv is None else argv
     args = parser.parse_args(["--rsi-" + arg[7:] if arg.startswith("--doro-") else arg for arg in values])
     if args.cmd == "up":
